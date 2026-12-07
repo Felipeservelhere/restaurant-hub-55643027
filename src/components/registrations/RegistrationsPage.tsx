@@ -521,6 +521,7 @@ function SummaryCards({
         { label: "Total", value: mesas.length },
         { label: "Mesas", value: mesas.filter((m) => m.tipo === "Mesa").length },
         { label: "Comandas", value: mesas.filter((m) => m.tipo === "Comanda").length },
+        { label: "Quiosques", value: mesas.filter((m) => m.tipo === "Quiosque").length },
       ];
     }
     if (tab === "pagamentos") {
@@ -735,7 +736,7 @@ function blocksFor(tab: TabKey, r: AnyRecord): { label: string; value: React.Rea
     const m = r as Mesa;
     return [
       { label: "Local", value: m.local },
-      { label: "Tipo", value: <Chip tone={m.tipo === "Mesa" ? "info" : "violet"}>{m.tipo}</Chip> },
+      { label: "Tipo", value: <Chip tone={m.tipo === "Mesa" ? "info" : m.tipo === "Quiosque" ? "emerald" : "violet"}>{m.tipo}</Chip> },
     ];
   }
   if (tab === "pagamentos") {

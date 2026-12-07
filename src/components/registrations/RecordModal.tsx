@@ -79,7 +79,7 @@ export function RecordModal({
   const cepTimerRef = useRef<number | null>(null);
 
   const [mesaMode, setMesaMode] = useState<"unico" | "lote">("unico");
-  const [loteTipo, setLoteTipo] = useState<"Mesa" | "Comanda">("Mesa");
+  const [loteTipo, setLoteTipo] = useState<Mesa["tipo"]>("Mesa");
   // Texto (nao numero): o campo pode ficar vazio enquanto a pessoa digita; antes virava 0 e nao dava para apagar.
   const [loteDeTxt, setLoteDeTxt] = useState("1");
   const [loteAteTxt, setLoteAteTxt] = useState("10");
@@ -344,6 +344,7 @@ export function RecordModal({
                       <SelectContent>
                         <SelectItem value="Mesa">Mesa</SelectItem>
                         <SelectItem value="Comanda">Comanda</SelectItem>
+                        <SelectItem value="Quiosque">Quiosque</SelectItem>
                       </SelectContent>
                     </Select>
                   </Field>
@@ -517,7 +518,10 @@ const PESSOA_RECOMENDADOS: { campo: string; rotulo: string; efeito: string }[] =
 function getRecordTitle(tab: TabKey, d: any) {
   if (tab === "usuarios") return d.nome;
   if (tab === "pessoas") return d.nome;
-  if (tab === "mesas") return d.identificacao;
+  if (tab === "mesas") {
+    const n = String(d.identificacao ?? "").replace(/\D/g, "");
+    return n ? `${d.tipo} ${n}` : "";
+  }
   if (tab === "pagamentos") return d.descricao;
   return d.nome;
 }
@@ -773,8 +777,17 @@ function renderFields(
   if (tab === "mesas") {
     return (
       <Block title="Identificação">
-        <Field label="Identificação" required>
-          <Input className={inputCls} value={data.identificacao} onChange={(e) => upd({ identificacao: e.target.value })} placeholder="Mesa 01" />
+        {/* Só o número: o nome (Mesa, Comanda, Quiosque) vem do campo Tipo. */}
+        <Field label="Número" required hint="Só o número. O nome vem do tipo.">
+          <Input
+            className={inputCls}
+            type="text"
+            inputMode="numeric"
+            pattern="[0-9]*"
+            value={String(data.identificacao ?? "").replace(/\D/g, "")}
+            onChange={(e) => upd({ identificacao: e.target.value.replace(/\D/g, "").slice(0, 9) })}
+            placeholder="1"
+          />
         </Field>
         <Field label="Tipo" required>
           <Select value={data.tipo} onValueChange={(v) => upd({ tipo: v })}>
@@ -782,6 +795,7 @@ function renderFields(
             <SelectContent>
               <SelectItem value="Mesa">Mesa</SelectItem>
               <SelectItem value="Comanda">Comanda</SelectItem>
+              <SelectItem value="Quiosque">Quiosque</SelectItem>
             </SelectContent>
           </Select>
         </Field>

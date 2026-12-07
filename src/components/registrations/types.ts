@@ -47,7 +47,7 @@ export interface Pessoa {
 export interface Mesa {
   id: string;
   identificacao: string;
-  tipo: "Mesa" | "Comanda";
+  tipo: "Mesa" | "Comanda" | "Quiosque";
   local: string;
   situacao?: Situacao;
   numero?: string;

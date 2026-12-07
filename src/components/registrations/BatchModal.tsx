@@ -22,7 +22,7 @@ export function BatchModal({
     return () => setParentModalDim(false);
   }, [open]);
 
-  const [delTipo, setDelTipo] = useState<"Mesa" | "Comanda">("Mesa");
+  const [delTipo, setDelTipo] = useState<"Mesa" | "Comanda" | "Quiosque">("Mesa");
   const [delDe, setDelDe] = useState(1);
   const [delAte, setDelAte] = useState(10);
   const [selecionados, setSelecionados] = useState<Set<string>>(new Set());
@@ -89,6 +89,7 @@ export function BatchModal({
                     <SelectContent>
                       <SelectItem value="Mesa">Mesa</SelectItem>
                       <SelectItem value="Comanda">Comanda</SelectItem>
+                      <SelectItem value="Quiosque">Quiosque</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>

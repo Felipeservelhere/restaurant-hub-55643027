@@ -67,7 +67,7 @@ export async function toggleEntity(entity: TabKey, id: string): Promise<void> {
 export async function loteMesas(payload: {
   de: number;
   ate: number;
-  tipo: "Mesa" | "Comanda";
+  tipo: "Mesa" | "Comanda" | "Quiosque";
   local: string;
 }): Promise<Mesa[]> {
   const j = await req<{ ok: boolean; itens: Mesa[] }>("mesas", "lote", payload);
